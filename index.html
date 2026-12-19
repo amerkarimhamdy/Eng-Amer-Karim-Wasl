@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng Amer Karim — Wasl | وصل: طيّارة ورق في سما الليل</title>
+<meta name="description" content="وصل: اكتب سطر، اطبق الورقة طيّارة، وارميها في سما الليل. مشهد نجوم ورياح وصوت ورق. من Eng Amer Karim.">
+<style>
+  :root{--ink:#eef2f7;--dim:#9aa8bb;--line:rgba(160,190,230,.18);--accent:#a9c8ff;--gold:#ffe0a8;--bg:#05070f}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(5,7,15,.95),rgba(5,7,15,.62));border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px}
+  .brand span{font-size:11.5px;color:var(--dim)}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:7px 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  nav button:hover{color:var(--ink);border-color:rgba(169,200,255,.5)}
+  nav button.on{color:#081226;background:var(--accent);border-color:var(--accent);font-weight:700}
+  main{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+  section{padding:26px 0 8px;scroll-margin-top:78px}
+  h1{font-size:clamp(23px,5.4vw,42px);margin:16px 0 6px;line-height:1.2}
+  h1 small{display:block;font-size:clamp(13px,3vw,17px);color:var(--dim);font-weight:400;margin-top:8px;line-height:1.7}
+  h2{font-size:clamp(17px,3.4vw,22px);margin:0 0 6px}
+  p{line-height:1.85;color:#ccd7e6;margin:8px 0}
+  .muted{color:var(--dim);font-size:13.5px}
+  .skybox{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#03060d;touch-action:none;box-shadow:0 22px 60px -30px #000}
+  #skybox canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #night{z-index:1}
+  #throw{z-index:2;touch-action:none;cursor:grab}
+  .hud{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(6,10,20,.76);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#e4edf8}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.act{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;background:rgba(169,200,255,.12);color:var(--ink);border:1px solid rgba(169,200,255,.42);transition:.16s}
+  button.act:hover{background:rgba(169,200,255,.22)}
+  button.act.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+  button.act.gold{background:rgba(255,224,168,.16);border-color:rgba(255,224,168,.5);color:#fff3dc}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+  .card{background:rgba(12,18,30,.6);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .card p{font-size:13.5px;margin:4px 0}
+  input[type=text],input[type=range]{width:100%}
+  input[type=text]{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(8,12,22,.85);color:var(--ink);font:inherit;font-size:14px}
+  input[type=range]{accent-color:var(--accent);margin:8px 0}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:190px;overflow:auto}
+  .log div{border-right:2px solid rgba(169,200,255,.5);padding:4px 10px 4px 0;color:#dbe6f4}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 14px 40px;text-align:center;color:var(--dim);font-size:12.5px}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(8,14,26,.96);border:1px solid rgba(169,200,255,.45);color:#eef4ff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){.bar{padding:10px 12px}nav button{padding:6px 10px;font-size:12px}.hud{left:8px;bottom:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Eng Amer Karim</b><span>وصل · طيّارة ورق في سما الليل</span></div>
+    <nav id="nav">
+      <button data-go="s-sky" class="on">السما</button>
+      <button data-go="s-write">اكتب وارمي</button>
+      <button data-go="s-wind">الرياح</button>
+      <button data-go="s-about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-sky">
+    <h1>وصل
+      <small>اكتب سطر، اطبق الورقة طيّارة، وارميها في سما الليل. بتطير لحد ما تنزل.</small>
+    </h1>
+    <div class="skybox" id="skybox">
+      <canvas id="night"></canvas>
+      <canvas id="throw"></canvas>
+      <div class="hud">
+        <span id="hudFlight">الطيّارة: على الأرض</span>
+        <span id="hudWind">الرياح: هادية</span>
+        <span id="hudSent">الطيّارات: 0</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="act gold" id="btnThrow">ارمي الطيّارة</button>
+      <button class="act" id="btnWind">غيّر الرياح</button>
+      <button class="act ghost" id="btnReset">نزّلها</button>
+    </div>
+    <p class="muted">المشهد بيتحرك لوحده: نجوم بتلمع، سحاب خفيف، ونور القمر. اسحب بإصبعك على السما ترمي الطيّارة بقوة أكتر، أو دوس الزرار.</p>
+  </section>
+
+  <section id="s-write">
+    <h2>اكتب وارمي</h2>
+    <p>اكتب السطر اللي على الورقة، وبعدها ارميها. كل طيّارة بتتسجل في الدفتر بالوقت والمسافة اللي طارت.</p>
+    <input type="text" id="lineInput" maxlength="70" placeholder="مثال: وصلت؟" aria-label="سطر على الورقة">
+    <div class="tools">
+      <button class="act gold" id="btnWriteThrow">اكتبها وارميها</button>
+      <button class="act ghost" id="btnClearLog">امسح الدفتر</button>
+    </div>
+    <div class="log" id="flyLog"><div class="muted">لسه مفيش طيّارة.</div></div>
+  </section>
+
+  <section id="s-wind">
+    <h2>الرياح</h2>
+    <p>صوت الورق والرياح متولّد في المتصفح، مفيش أي ملف صوت في الموقع.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>قوة الرياح</h3>
+        <label class="muted" for="windLevel">الرياح: <b id="windVal">هادية</b></label>
+        <input type="range" id="windLevel" min="0" max="100" value="35" aria-label="قوة الرياح">
+        <div class="tools">
+          <button class="act" id="btnSoundOn">شغّل الصوت</button>
+          <button class="act ghost" id="btnSoundOff">اقفله</button>
+        </div>
+        <p class="muted" id="soundState">الصوت مقفول.</p>
+      </div>
+      <div class="card">
+        <h3>جرّب صوت الورق</h3>
+        <div class="tools"><button class="act gold" id="btnPaper">صوت تطبيق الورقة</button></div>
+        <p class="muted" id="paperCount">عدد المرات: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p>وصل مشهد سما مرسوم بالكود على canvas. النجوم والقمر والسحاب والطيّارة كلهم محسوبين في المتصفح، ومفيش صور ولا فيديو ولا أي شخص تاني في الموقع.</p>
+    <p>الموقع من تصميم وبرمجة <b>Eng Amer Karim</b>، وبيشتغل على الموبايل والكمبيوتر من غير تسجيل ولا بيانات بتتبعت لحد.</p>
+    <div class="grid">
+      <div class="card"><h3>حركة</h3><p class="muted">نجوم بتلمع، سحاب بيمشي، وطيّارة بتطير.</p></div>
+      <div class="card"><h3>تفاعل</h3><p class="muted">تكتب سطر وتحدد قوة الرمية بسحبك.</p></div>
+      <div class="card"><h3>صوت</h3><p class="muted">ورق ورياح، كله متولّد في المتصفح.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Eng Amer Karim</b> · وصل · طيّارة ورق في سما الليل
+  <div class="muted" style="margin-top:6px">مفيش صور ولا فيديو. كل حاجة مرسومة بالكود.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var skybox=document.getElementById('skybox');
+var cN=document.getElementById('night'),cT=document.getElementById('throw');
+var N=cN.getContext('2d'),T2=cT.getContext('2d');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+var t=0,stars=[],clouds=[],plane=null,line='',sent=0,wind=0.35,soundOn=false,dragging=false,dragFrom=null,dragTo=null,paperN=0;
+
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800);}
+
+function resize(){
+  var r=skybox.getBoundingClientRect();
+  var h=Math.max(300,Math.min(Math.round(window.innerHeight*0.55),540));
+  skybox.style.height=h+'px';
+  W=Math.round(r.width)||skybox.clientWidth; H=h;
+  [cN,cT].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';});
+  N.setTransform(DPR,0,0,DPR,0,0);T2.setTransform(DPR,0,0,DPR,0,0);
+  build();
+}
+window.addEventListener('resize',function(){clearTimeout(resize._t);resize._t=setTimeout(resize,160);});
+
+function build(){
+  stars.length=0;
+  for(var i=0;i<130;i++)stars.push({x:Math.random(),y:Math.random()*0.86,r:0.4+Math.random()*1.4,a:0.2+Math.random()*0.7,ph:Math.random()*6});
+  clouds.length=0;
+  for(var c=0;c<4;c++)clouds.push({x:Math.random(),y:0.1+Math.random()*0.5,w:0.2+Math.random()*0.25,a:0.04+Math.random()*0.06,sp:0.004+Math.random()*0.01});
+}
+
+function drawNight(dt){
+  var g=N.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#04060f');g.addColorStop(.55,'#081226');g.addColorStop(1,'#0b1a2c');
+  N.fillStyle=g;N.fillRect(0,0,W,H);
+  for(var i=0;i<stars.length;i++){
+    var st=stars[i];
+    var tw=0.6+0.4*Math.sin(t*1.6+st.ph);
+    N.beginPath();N.fillStyle='rgba(226,238,255,'+(st.a*tw)+')';
+    N.arc(st.x*W,st.y*H,st.r,0,6.284);N.fill();
+  }
+  // moon
+  var mx=W*0.78,my=H*0.2;
+  var mg=N.createRadialGradient(mx,my,4,mx,my,W*0.28);
+  mg.addColorStop(0,'rgba(230,240,255,0.35)');mg.addColorStop(1,'rgba(0,0,0,0)');
+  N.fillStyle=mg;N.fillRect(0,0,W,H);
+  N.beginPath();N.fillStyle='rgba(240,246,255,0.94)';N.arc(mx,my,Math.max(10,W*0.018),0,6.284);N.fill();
+  // clouds
+  for(var c=0;c<clouds.length;c++){
+    var cl=clouds[c];
+    cl.x+=cl.sp*dt*(0.4+wind);
+    if(cl.x>1.3)cl.x=-0.3;
+    var cg=N.createRadialGradient(cl.x*W,cl.y*H,4,cl.x*W,cl.y*H,cl.w*W);
+    cg.addColorStop(0,'rgba(160,190,225,'+cl.a+')');
+    cg.addColorStop(1,'rgba(160,190,225,0)');
+    N.fillStyle=cg;N.fillRect(0,0,W,H);
+  }
+  // horizon hills
+  N.fillStyle='rgba(4,8,14,1)';
+  N.beginPath();N.moveTo(0,H*0.90);
+  for(var x=0;x<=W;x+=W/12)N.lineTo(x,H*0.90-Math.sin((x/W)*2.6)*H*0.035);
+  N.lineTo(W,H);N.lineTo(0,H);N.closePath();N.fill();
+}
+
+function drawPlane(){
+  T2.clearRect(0,0,W,H);
+  if(dragFrom&&dragTo){
+    T2.strokeStyle='rgba(169,200,255,0.55)';T2.lineWidth=2;
+    T2.setLineDash([6,6]);
+    T2.beginPath();T2.moveTo(dragFrom.x,dragFrom.y);T2.lineTo(dragTo.x,dragTo.y);T2.stroke();
+    T2.setLineDash([]);
+  }
+  if(!plane)return;
+  var p=plane;
+  T2.save();
+  T2.translate(p.x,p.y);
+  T2.rotate(p.ang);
+  T2.fillStyle='rgba(250,248,240,0.95)';
+  T2.beginPath();
+  T2.moveTo(16,0);T2.lineTo(-10,-9);T2.lineTo(-4,0);T2.lineTo(-10,9);T2.closePath();
+  T2.fill();
+  T2.strokeStyle='rgba(120,140,170,0.8)';T2.lineWidth=1;
+  T2.beginPath();T2.moveTo(-4,0);T2.lineTo(-10,-9);T2.stroke();
+  T2.restore();
+  if(line){
+    T2.save();
+    T2.fillStyle='rgba(230,240,255,0.8)';
+    T2.font='600 '+Math.max(11,Math.min(16,Math.round(W/50)))+'px "Segoe UI",Tahoma,sans-serif';
+    T2.textAlign='center';
+    T2.fillText(line,p.x,p.y-18,Math.min(W*0.6,320));
+    T2.restore();
+  }
+  document.getElementById('hudFlight').textContent='الطيّارة: '+(p.vx>0?'بتطير':'على الأرض');
+}
+
+function launch(power){
+  var p=power===undefined?1:power;
+  plane={
+    x:W*0.18, y:H*0.78,
+    vx:(90+140*p)*(0.7+wind*0.8),
+    vy:-(150+120*p),
+    ang:0, dist:0, alive:true
+  };
+  line=line||'';
+  document.getElementById('hudFlight').textContent='الطيّارة: بتطير';
+  paperSound();
+  if(AC)setWind();
+}
+function land(){
+  if(!plane)return;
+  var d=Math.round(plane.dist);
+  var log=document.getElementById('flyLog');
+  if(log.querySelector('.muted'))log.innerHTML='';
+  var el=document.createElement('div');
+  var n=new Date();
+  el.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+(line||'بدون كلام')+' · '+d+' م';
+  log.insertBefore(el,log.firstChild);
+  sent++;
+  document.getElementById('hudSent').textContent='الطيّارات: '+sent;
+  document.getElementById('hudFlight').textContent='الطيّارة: نزلت';
+  toast('الطيّارة نزلت بعد '+d+' متر');
+  plane=null;
+}
+
+var AC=null,master=null,windGain=null;
+function ensureAudio(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0.8;master.connect(AC.destination);
+  var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*0.45;
+  var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+  var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=620;bp.Q.value=0.5;
+  windGain=AC.createGain();windGain.gain.value=0;
+  src.connect(bp);bp.connect(windGain);windGain.connect(master);src.start();
+  var lfo=AC.createOscillator(),lg=AC.createGain();
+  lfo.frequency.value=0.13;lg.gain.value=0.04;
+  lfo.connect(lg);lg.connect(windGain.gain);lfo.start();
+  return true;
+}
+function setWind(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  windGain.gain.cancelScheduledValues(AC.currentTime);
+  windGain.gain.linearRampToValueAtTime(soundOn?(0.06+wind*0.28):0,AC.currentTime+0.6);
+}
+function paperSound(){
+  if(!soundOn||!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime,len=Math.floor(AC.sampleRate*0.22);
+  var b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.4);
+  var n=AC.createBufferSource();n.buffer=b;
+  var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;
+  var g=AC.createGain();g.gain.value=0.16;
+  n.connect(hp);hp.connect(g);g.connect(master);n.start(now);
+  paperN++;document.getElementById('paperCount').textContent='عدد المرات: '+paperN;
+}
+document.getElementById('btnSoundOn').addEventListener('click',function(){
+  soundOn=true;setWind();document.getElementById('soundState').textContent='الصوت شغّال.';
+  toast('الصوت بدأ');
+});
+document.getElementById('btnSoundOff').addEventListener('click',function(){
+  soundOn=false;
+  if(AC&&windGain){windGain.gain.cancelScheduledValues(AC.currentTime);windGain.gain.linearRampToValueAtTime(0,AC.currentTime+0.4);}
+  document.getElementById('soundState').textContent='الصوت مقفول.';
+  toast('الصوت وقف');
+});
+document.getElementById('windLevel').addEventListener('input',function(){
+  wind=+this.value/100;
+  document.getElementById('windVal').textContent=wind<0.3?'هادية':(wind<0.7?'متوسطة':'شديدة');
+  document.getElementById('hudWind').textContent='الرياح: '+(wind<0.3?'هادية':(wind<0.7?'متوسطة':'شديدة'));
+  if(soundOn)setWind();
+});
+document.getElementById('btnPaper').addEventListener('click',function(){
+  if(!ensureAudio())return;
+  soundOn=true;paperSound();toast('صوت الورق');
+});
+document.getElementById('btnThrow').addEventListener('click',function(){launch(0.9);});
+document.getElementById('btnWind').addEventListener('click',function(){
+  wind=wind>=0.75?0.15:wind+0.3;
+  document.getElementById('windLevel').value=Math.round(wind*100);
+  document.getElementById('windVal').textContent=wind<0.3?'هادية':(wind<0.7?'متوسطة':'شديدة');
+  document.getElementById('hudWind').textContent='الرياح: '+(wind<0.3?'هادية':(wind<0.7?'متوسطة':'شديدة'));
+  if(soundOn)setWind();
+  toast('الرياح اتغيرت');
+});
+document.getElementById('btnReset').addEventListener('click',function(){plane=null;document.getElementById('hudFlight').textContent='الطيّارة: على الأرض';toast('نزّلناها');});
+document.getElementById('btnWriteThrow').addEventListener('click',function(){
+  var inp=document.getElementById('lineInput');
+  var v=(inp.value||'').trim();
+  if(!v){toast('اكتب سطر الأول');return;}
+  line=v;inp.value='';
+  launch(1);
+  toast('الطيّارة طارت');
+});
+document.getElementById('btnClearLog').addEventListener('click',function(){
+  document.getElementById('flyLog').innerHTML='<div class="muted">لسه مفيش طيّارة.</div>';
+  sent=0;document.getElementById('hudSent').textContent='الطيّارات: 0';toast('الدفتر اتمسح');
+});
+
+function pxy(e){
+  var r=cT.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cT.addEventListener('pointerdown',function(e){dragging=true;dragFrom=pxy(e);dragTo=dragFrom;try{cT.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+cT.addEventListener('pointermove',function(e){if(!dragging)return;dragTo=pxy(e);e.preventDefault();});
+function up(){
+  if(!dragging)return;
+  dragging=false;
+  if(dragFrom&&dragTo){
+    var dx=dragTo.x-dragFrom.x, dy=dragTo.y-dragFrom.y;
+    var mag=Math.min(1,Math.hypot(dx,dy)/(H*0.6));
+    if(mag>0.08)launch(mag);
+  }
+  dragFrom=dragTo=null;
+}
+cT.addEventListener('pointerup',up);cT.addEventListener('pointercancel',up);cT.addEventListener('pointerleave',up);
+
+var navBtns=[].slice.call(document.querySelectorAll('#nav button'));
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    navBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  });
+});
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  t+=dt;
+  drawNight(dt);
+  if(plane){
+    plane.vy+=260*dt;
+    plane.vx+=wind*60*dt;
+    plane.x+=plane.vx*dt;
+    plane.y+=plane.vy*dt;
+    plane.dist+=Math.hypot(plane.vx,plane.vy)*dt*0.1;
+    plane.ang=Math.atan2(plane.vy,plane.vx);
+    if(plane.y>H*0.92||plane.x>W+40)land();
+  }
+  drawPlane();
+  requestAnimationFrame(loop);
+}
+resize();
+setTimeout(function(){if(!W||!H)resize();requestAnimationFrame(loop);},30);
+window.__wasl={state:function(){return {flying:!!plane,wind:+wind.toFixed(2),sent:sent,line:line,paper:paperN};},throwNow:function(p){launch(p);}};
+})();
+</script>
+</body>
+</html>
